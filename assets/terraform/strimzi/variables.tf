@@ -40,6 +40,12 @@ variable "enable-nessi" {
   default     = false
 }
 
+variable "enable-polaris" {
+  description = "Should enable polaris"
+  type        = bool
+  default     = false
+}
+
 variable "enable-army-knife" {
   description = "Should enable army knife"
   type        = bool

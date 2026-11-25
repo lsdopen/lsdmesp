@@ -5,4 +5,5 @@ enable-argo-cd       = false
 enable-sealed-secrets = false
 enable-seaweedfs     = true
 enable-nessi         = true
+enable-polaris       = false
 enable-army-knife    = true

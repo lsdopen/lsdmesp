@@ -91,6 +91,18 @@ module "nessi" {
   depends_on = [module.seaweedfs]
 }
 
+module "polaris" {
+  source  = "../polaris"
+  enabled = var.enable-polaris
+
+  providers = {
+    kubernetes = kubernetes
+    helm       = helm
+  }
+
+  depends_on = [module.seaweedfs]
+}
+
 data "kubernetes_nodes" "all_kube_nodes" {
   depends_on = [module.ingress-nginx]
 }

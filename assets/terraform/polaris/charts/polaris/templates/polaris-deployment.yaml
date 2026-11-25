@@ -1,0 +1,66 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: polaris
+  labels:
+    app: polaris
+spec:
+  replicas: 1
+  strategy:
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 1
+    type: RollingUpdate
+  selector:
+    matchLabels:
+      app: polaris
+  template:
+    metadata:
+      labels:
+        app: polaris
+    spec:
+      containers:
+        - image: apache/polaris:latest
+          imagePullPolicy: Always
+          name: polaris
+          env:
+            - name: AWS_ACCESS_KEY_ID
+              value: admin
+            - name: AWS_SECRET_ACCESS_KEY
+              value: password
+            - name: AWS_REGION
+              value: us-east-1
+            - name: AWS_ENDPOINT_URL_S3
+              value: http://lsdmesp-seaweedfs-s3:8333
+            - name: AWS_ENDPOINT_URL_STS
+              value: http://lsdmesp-seaweedfs-s3:8333
+            - name: POLARIS_BOOTSTRAP_CREDENTIALS
+              value: default,admin,password
+            - name: polaris.realm-context.realms
+              value: default
+            - name: polaris.features.DROP_WITH_PURGE_ENABLED
+              value: "true"
+          ports:
+            - name: http1
+              containerPort: 8181
+              protocol: TCP
+            - name: http2
+              containerPort: 8182
+              protocol: TCP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: polaris
+  labels:
+    app: polaris
+spec:
+  ports:
+    - name: http1
+      port: 8181
+      targetPort: 8181
+    - name: http2
+      port: 8182
+      targetPort: 8182
+  selector:
+    app: polaris
