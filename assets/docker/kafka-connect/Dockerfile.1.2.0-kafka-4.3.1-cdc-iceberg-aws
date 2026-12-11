@@ -15,7 +15,7 @@ COPY --from=cp /usr/share/confluent-hub-components/confluentinc-kafka-connect-av
 COPY --from=cp /usr/share/confluent-hub-components/confluentinc-kafka-connect-datagen /opt/kafka/plugins/datagen-connector/
 
 # Install AWS MSK plugins and dependencies
-RUN curl -o /opt/kafka/plugins/cdc-to-iceberg/amazon/aws-msk-iam-auth-2.3.7-all.jar https://repo1.maven.org/maven2/software/amazon/msk/aws-msk-iam-auth/2.3.7/aws-msk-iam-auth-2.3.7-all.jar
+RUN curl -o /opt/kafka/plugins/cdc-to-iceberg/amazon/aws-msk-iam-auth-2.4.0-all.jar https://repo1.maven.org/maven2/software/amazon/msk/aws-msk-iam-auth/2.3.7/aws-msk-iam-auth-2.4.0-all.jar
 RUN curl -o /opt/kafka/plugins/cdc-to-iceberg/amazon/hadoop-aws-3.5.0.jar https://repo1.maven.org/maven2/org/apache/hadoop/hadoop-aws/3.5.0/hadoop-aws-3.5.0.jar
 
 # Install Debezium Connector plugin
@@ -37,7 +37,7 @@ RUN curl -fL --create-dirs -o /opt/kafka/plugins/bank-msk-to-mq/kafka-connect-mq
 COPY ./kafka-connect-plugins-blueprint-1.0.0.zip /tmp/kafka-connect-plugins-blueprint-1.0.0.zip
 RUN unzip /tmp/kafka-connect-plugins-blueprint-1.0.0.zip -d /opt/kafka/plugins/cdc-to-iceberg && rm -f /tmp/kafka-connect-plugins-blueprint-1.0.0.zip
 
-COPY ./iceberg/iceberg-kafka-connect-1.11.0.jar /opt/kafka/plugins/cdc-to-iceberg/kafka-connect-plugins-blueprint-1.0.0/iceberg-kafka-connect-1.11.0.jar
+COPY ./iceberg/iceberg-kafka-connect-1.12.0.jar /opt/kafka/plugins/cdc-to-iceberg/kafka-connect-plugins-blueprint-1.0.0/iceberg-kafka-connect-1.12.0.jar
 
 COPY ./debezium/debezium-util-3.6.1.Final.jar /opt/kafka/plugins/cdc-to-iceberg/debezium-connector-oracle/debezium-util-3.6.1.Final.jar
 COPY ./debezium/debezium-util-3.6.1.Final.jar /opt/kafka/plugins/cdc-to-iceberg/debezium-connector-postgres/debezium-util-3.6.1.Final.jar

@@ -20,7 +20,7 @@ spec:
         app: nessie
     spec:
       containers:
-        - image: ghcr.io/projectnessie/nessie:0.99.0
+        - image: ghcr.io/projectnessie/nessie:0.110.1
           imagePullPolicy: Always
           name: nessie
           env:
