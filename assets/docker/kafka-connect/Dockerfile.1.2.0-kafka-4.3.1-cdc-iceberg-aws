@@ -15,7 +15,7 @@ COPY --from=cp /usr/share/confluent-hub-components/confluentinc-kafka-connect-av
 COPY --from=cp /usr/share/confluent-hub-components/confluentinc-kafka-connect-datagen /opt/kafka/plugins/datagen-connector/
 
 # Install AWS MSK plugins and dependencies
-RUN curl -o /opt/kafka/plugins/cdc-to-iceberg/amazon/aws-msk-iam-auth-2.4.0-all.jar https://repo1.maven.org/maven2/software/amazon/msk/aws-msk-iam-auth/2.3.7/aws-msk-iam-auth-2.4.0-all.jar
+RUN curl -o /opt/kafka/plugins/cdc-to-iceberg/amazon/aws-msk-iam-auth-2.4.0-all.jar https://repo1.maven.org/maven2/software/amazon/msk/aws-msk-iam-auth/2.4.0/aws-msk-iam-auth-2.4.0-all.jar
 RUN curl -o /opt/kafka/plugins/cdc-to-iceberg/amazon/hadoop-aws-3.5.0.jar https://repo1.maven.org/maven2/org/apache/hadoop/hadoop-aws/3.5.0/hadoop-aws-3.5.0.jar
 
 # Install Debezium Connector plugin
